@@ -1,0 +1,28 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  justify-content: space-between;
+  border-top: var(--border);
+  padding: 8px clamp(18px, 2.6vw, 44px);
+}
+.row button {
+  min-height: 44px;
+  color: var(--leaf);
+  font: 500 14px var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.row button:disabled {
+  visibility: hidden;
+}
+.row button:hover {
+  color: var(--ink);
+}
+@media (scripting: none) {
+  .row > span,
+  .row button {
+    display: none;
+  }
+}

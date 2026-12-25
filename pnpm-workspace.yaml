@@ -1,0 +1,12 @@
+strictPeerDependencies: true
+allowBuilds:
+  sharp: true
+  esbuild: true
+  unrs-resolver: true
+minimumReleaseAgeStrict: true
+patchedDependencies:
+  "drizzle-orm@0.45.4": patches/drizzle-pg-types.patch
+  "@react-three/fiber@9.8.2": patches/fiber-timer.patch
+# Drizzle Kit's old loader merged into its existing tsx dependency.
+overrides:
+  "drizzle-kit@0.31.11>@esbuild-kit/esm-loader": "npm:tsx@4.23.16"

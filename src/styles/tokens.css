@@ -1,0 +1,89 @@
+/* Tailwind breakpoints are also the boundaries used by the CSS Modules. */
+@theme {
+  --breakpoint-compact: 33.8125rem;
+  --breakpoint-tablet: 47.5625rem;
+  --breakpoint-navigation: 57.5625rem;
+  --breakpoint-desktop: 64rem;
+  --breakpoint-wide: 75rem;
+  --breakpoint-canvas: 90rem;
+}
+:root {
+  --paper: #f9f6e6;
+  --leaf: #284e2e;
+  --ink: #132f20;
+  --secondary: #506451;
+  --sage: #e6ebd9;
+  --line: #d4d9c5;
+  --energy: #c5de81;
+  --surface: #fffdf4;
+  --edge: #7b8974;
+  --error: #793f2c;
+  --shade: rgb(19 47 32 / 32%);
+  --sans: var(--font-geist-sans), sans-serif;
+  --mono: var(--font-geist-mono), monospace;
+  --hero-size: clamp(80px, 6.2vw, 100px);
+  --title-size: clamp(42px, 5.4vw, 76px);
+  --subhead-size: clamp(23px, 2vw, 30px);
+  --body-size: clamp(16px, 1.35vw, 19px);
+  --label-size: clamp(12px, 0.92vw, 14px);
+  --leading-display: 1.045;
+  --leading-body: 1.58;
+  --tracking-display: clamp(-0.055em, -0.43vw, -0.04em);
+  --tracking-label: 0.09em;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-section: clamp(48px, 7vw, 104px);
+  --border: 1px solid var(--line);
+  --border-control: 1px solid var(--edge);
+  --radius-sm: 5px;
+  --radius: 9px;
+  --radius-lg: 14px;
+  --radius-round: 50%;
+  --elevation-low: 0 5px 18px rgb(19 47 32 / 0.06);
+  --elevation-high: 0 18px 60px rgb(19 47 32 / 0.13);
+  --fast: 130ms;
+  --normal: 220ms;
+  --slow: 360ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --focus: 3px solid var(--leaf);
+  --focus-gap: 4px;
+  --rail: 1280px;
+  --measure: 62ch;
+  --gutter: clamp(20px, 6.75vw, 112px);
+  --columns: 12;
+  --gap: clamp(16px, 1.9vw, 32px);
+  --header-size: 68px;
+  --target: 44px;
+  --z-header: 10;
+  --z-tooltip: 20;
+  --z-toast: 30;
+  --z-skip: 40;
+}
+@media (max-width: 1023px) {
+  :root {
+    --hero-size: clamp(44px, 5.85vw, 60px);
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --hero-size: clamp(44px, 11.9vw, 58px);
+    --columns: 4;
+    --gutter: max(20px, 5vw);
+    --tracking-display: -0.05em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --normal: 0ms;
+    --slow: 0ms;
+  }
+}

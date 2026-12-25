@@ -1,0 +1,126 @@
+diff --git a/dist/events-0dab3c53.cjs.dev.js b/dist/events-0dab3c53.cjs.dev.js
+--- a/dist/events-0dab3c53.cjs.dev.js
++++ b/dist/events-0dab3c53.cjs.dev.js
+@@ -1230,5 +1230,37 @@
+       flat: false,
+       controls: null,
+-      clock: new THREE__namespace.Clock(),
++      clock: new class extends THREE__namespace.Timer {
++        constructor() {
++          super();
++          this.elapsedTime = this.startTime = this.oldTime = 0;
++          this.running = false;
++          this.autoStart = true;
++        }
++        start() {
++          this.reset();
++          this.oldTime = this.startTime = performance.now();
++          this.elapsedTime = 0;
++          this.running = true;
++        }
++        stop() {
++          this.getDelta();
++          this.running = this.autoStart = false;
++        }
++        getDelta() {
++          if (!this.running) {
++            if (this.autoStart) this.start();
++            return 0;
++          }
++          this.oldTime = performance.now();
++          this.update(this.oldTime);
++          const delta = super.getDelta();
++          this.elapsedTime += delta;
++          return delta;
++        }
++        getElapsedTime() {
++          this.getDelta();
++          return this.elapsedTime;
++        }
++      }(),
+       pointer,
+       mouse: pointer,
+diff --git a/dist/events-98e95d43.cjs.prod.js b/dist/events-98e95d43.cjs.prod.js
+--- a/dist/events-98e95d43.cjs.prod.js
++++ b/dist/events-98e95d43.cjs.prod.js
+@@ -1230,5 +1230,37 @@
+       flat: false,
+       controls: null,
+-      clock: new THREE__namespace.Clock(),
++      clock: new class extends THREE__namespace.Timer {
++        constructor() {
++          super();
++          this.elapsedTime = this.startTime = this.oldTime = 0;
++          this.running = false;
++          this.autoStart = true;
++        }
++        start() {
++          this.reset();
++          this.oldTime = this.startTime = performance.now();
++          this.elapsedTime = 0;
++          this.running = true;
++        }
++        stop() {
++          this.getDelta();
++          this.running = this.autoStart = false;
++        }
++        getDelta() {
++          if (!this.running) {
++            if (this.autoStart) this.start();
++            return 0;
++          }
++          this.oldTime = performance.now();
++          this.update(this.oldTime);
++          const delta = super.getDelta();
++          this.elapsedTime += delta;
++          return delta;
++        }
++        getElapsedTime() {
++          this.getDelta();
++          return this.elapsedTime;
++        }
++      }(),
+       pointer,
+       mouse: pointer,
+diff --git a/dist/events-e51d7528.esm.js b/dist/events-e51d7528.esm.js
+--- a/dist/events-e51d7528.esm.js
++++ b/dist/events-e51d7528.esm.js
+@@ -1205,5 +1205,37 @@
+       flat: false,
+       controls: null,
+-      clock: new THREE.Clock(),
++      clock: new class extends THREE.Timer {
++        constructor() {
++          super();
++          this.elapsedTime = this.startTime = this.oldTime = 0;
++          this.running = false;
++          this.autoStart = true;
++        }
++        start() {
++          this.reset();
++          this.oldTime = this.startTime = performance.now();
++          this.elapsedTime = 0;
++          this.running = true;
++        }
++        stop() {
++          this.getDelta();
++          this.running = this.autoStart = false;
++        }
++        getDelta() {
++          if (!this.running) {
++            if (this.autoStart) this.start();
++            return 0;
++          }
++          this.oldTime = performance.now();
++          this.update(this.oldTime);
++          const delta = super.getDelta();
++          this.elapsedTime += delta;
++          return delta;
++        }
++        getElapsedTime() {
++          this.getDelta();
++          return this.elapsedTime;
++        }
++      }(),
+       pointer,
+       mouse: pointer,

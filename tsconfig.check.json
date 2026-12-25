@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "skipLibCheck": false },
+  "exclude": ["node_modules", ".next/dev/types"]
+}

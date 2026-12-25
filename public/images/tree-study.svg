@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" fill="none">
+<title>DIMIN botanical study</title>
+<defs>
+ <linearGradient id="blade" x1="0" x2=".8" y1=".6" y2=".2"><stop stop-color="#133921"/><stop offset="1" stop-color="#648749"/></linearGradient>
+ <linearGradient id="bark"><stop stop-color="#223b27"/><stop offset=".48" stop-color="#70824a"/><stop offset="1" stop-color="#38492d"/></linearGradient>
+ <g id="leaf">
+  <path d="M0 0C-5-37 28-55 62-70 53-40 61-4 0 0" fill="url(#blade)"/>
+  <path d="M0 0Q28-20 62-70C53-40 61-4 0 0" fill="#153e21" opacity=".55"/>
+  <path d="M0 0Q37-31 61-69M10-9Q11-18 8-26M20-20Q22-31 17-38M32-33L32-48M11-10L30-12M22-22L43-26M35-37L50-41" stroke="#c5de81" stroke-width=".8" opacity=".74"/>
+ </g>
+ <g id="branch">
+  <path d="M0 0Q-15-42-67-53L-148-83Q-73-64-54-80Q-69-68-56-56Q-16-41 0 0" fill="#496235"/>
+  <path d="M-42-42Q-76-35-105-30M-77-57L-108-110M-110-72L-157-58" stroke="#445a32" stroke-width="2.3"/>
+  <use href="#leaf" transform="translate(-103 -30) rotate(-123) scale(.77)"/>
+  <use href="#leaf" transform="translate(-76 -35) rotate(-154) scale(.59)"/>
+  <use href="#leaf" transform="translate(-139 -81) rotate(-105) scale(.75)"/>
+  <use href="#leaf" transform="translate(-154 -58) rotate(-143) scale(.72)"/>
+  <use href="#leaf" transform="translate(-54 -80) rotate(-43) scale(.7)"/>
+  <use href="#leaf" transform="translate(-106 -107) rotate(-92) scale(.78)"/>
+  <use href="#leaf" transform="translate(-95 -88) rotate(-45) scale(.56)"/>
+  <use href="#leaf" transform="translate(-35 -43) rotate(-15) scale(.69)"/>
+ </g>
+ <g id="root" stroke-linecap="round">
+  <path d="M0 0Q-22 28-58 30T-165 71Q-85 37-48 36Q-10 33 0 0" fill="#485735"/>
+  <path d="M-56 32C-86 46-70 78-111 89M-78 58L-99 64 -125 81M-123 53L-151 54 -182 71M-39 31Q-86 18-113 33L-146 38M-79 28L-109 19M-73 34L-118 46M-22 21Q-52 53-43 88M-50 50L-66 59 -72 82" stroke="#5e693f" stroke-width="1.3"/>
+ </g>
+</defs>
+<g opacity=".66">
+ <use href="#branch" transform="translate(266 271) rotate(25) scale(.87)"/>
+ <use href="#branch" transform="translate(262 303) scale(-.86 .9) rotate(31)"/>
+ <use href="#branch" transform="translate(264 215) scale(-.63 .7) rotate(12)"/>
+</g>
+<use href="#root" transform="translate(260 363) scale(1.2 .84)"/>
+<use href="#root" transform="translate(262 363) scale(-1.13 .89)"/>
+<use href="#root" transform="translate(260 364) rotate(-24) scale(.86 .83)"/>
+<use href="#root" transform="translate(261 365) rotate(21) scale(-.85 .95)"/>
+<use href="#root" transform="translate(259 365) rotate(-52) scale(.56 .74)"/>
+<use href="#root" transform="translate(261 365) rotate(51) scale(-.61 .71)"/>
+<path d="M222 392C294 340 208 347 261 265S233 185 266 115Q254 170 282 204C321 259 235 295 270 351Q273 375 310 389Q268 377 257 418Q258 370 222 392" fill="url(#bark)"/>
+<use href="#branch" transform="translate(252 314) rotate(-13) scale(1.03 .95)"/>
+<use href="#branch" transform="translate(264 295) scale(-1.04 .88) rotate(-17)"/>
+<use href="#branch" transform="translate(279 229) rotate(4) scale(.87 .79)"/>
+<use href="#branch" transform="translate(275 209) scale(-.86 .73) rotate(-2)"/>
+<path d="M266 119Q257 109 247 107M266 119L286 112" stroke="#405934" stroke-width="4"/>
+<use href="#leaf" transform="translate(254 112) rotate(-91) scale(1.26)"/>
+<use href="#leaf" transform="translate(274 117) rotate(9) scale(1.13)"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "format": "dimin.metadata.v1",
+  "name": "Qwen2.5-0.5B-Instruct",
+  "publisher": "Qwen",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "sourceUrl": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775",
+  "license": "apache-2.0",
+  "architecture": "Qwen2ForCausalLM",
+  "parameterCount": "494032768",
+  "artifacts": [
+    {
+      "path": "model.safetensors",
+      "bytes": "988097824",
+      "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+    }
+  ],
+  "observedAt": "2026-12-23T19:18:05Z"
+}

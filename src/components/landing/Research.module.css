@@ -1,0 +1,262 @@
+.forest {
+  background: var(--ink);
+  color: var(--paper);
+  --muted: var(--sage);
+}
+.forest :global(.eyebrow),
+.forest a[href] {
+  color: var(--energy);
+}
+.forest a[href],
+.faq a[href] {
+  margin-top: 24px;
+}
+.forest a:focus-visible {
+  outline-color: var(--energy);
+}
+.print {
+  margin-top: 36px;
+  max-width: 385px;
+  stroke: var(--energy);
+  opacity: 0.62;
+  mask-image: linear-gradient(black 40%, transparent);
+}
+.checks {
+  --stem: rgb(197 222 129/0.48);
+  padding-left: 20px;
+}
+.checks li {
+  position: relative;
+  padding: 0 0 42px 54px;
+  border-left: 1px solid var(--stem);
+}
+.checks li:last-child {
+  padding-bottom: 0;
+  border-color: transparent;
+}
+.checks li > span {
+  position: absolute;
+  top: -4px;
+  left: -21px;
+  width: 41px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--stem);
+  background: var(--ink);
+  border-radius: 50%;
+  color: var(--energy);
+  font: var(--fine);
+}
+.checks li p {
+  margin-top: 8px;
+}
+.map {
+  position: relative;
+  margin-top: 18px;
+}
+.map legend {
+  font-size: var(--body-size);
+  color: var(--secondary);
+  margin-bottom: 40px;
+}
+.nodes {
+  display: grid;
+  width: 55%;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px 12%;
+  padding: 34px 0;
+  background: radial-gradient(rgb(40 78 46/0.16) 0.7px, transparent 1px) center/16px 16px;
+}
+.nodes svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  stroke: var(--edge);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+.nodes label {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: var(--paper);
+  border: var(--border-control);
+  border-radius: var(--radius);
+  font-weight: 520;
+  min-height: 64px;
+}
+.nodes label span {
+  font: var(--fine);
+  opacity: 0.86;
+}
+.nodes input {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+.nodes label:hover {
+  background: var(--sage);
+}
+.nodes input:focus-visible + label {
+  outline: var(--focus);
+  outline-offset: 4px;
+}
+.nodes input:checked + label {
+  background: var(--leaf);
+  color: var(--surface);
+}
+.detail {
+  position: absolute;
+  inset: 0 0 0 63%;
+  display: none;
+  align-content: center;
+}
+.detail h3 {
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 20px 0;
+}
+.nodes input:checked ~ .detail {
+  display: grid;
+}
+.roadmap {
+  border-top: var(--border);
+  background: var(--surface);
+}
+.roadmap ol {
+  margin: 40px 0 0 10px;
+}
+.roadmap li {
+  position: relative;
+  border-left: var(--border-control);
+  padding: 0 0 30px 30px;
+}
+.roadmap li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.roadmap li:before {
+  position: absolute;
+  content: "";
+  width: 18px;
+  height: 13px;
+  left: -1px;
+  top: 5px;
+  border-radius: 90% 0;
+  border: 1px solid var(--leaf);
+  background: var(--surface);
+}
+.roadmap li:first-child:before {
+  background: var(--leaf);
+}
+.roadmap li:nth-child(2):before {
+  background: var(--energy);
+  transform: scaleX(-1);
+  left: -18px;
+}
+.roadmap li p {
+  margin-top: 8px;
+}
+.faq h3 {
+  margin: 0 0 24px;
+}
+.faq summary {
+  gap: 18px;
+  padding-block: 20px;
+}
+.faq details[open] > div,
+.nodes input:checked ~ .detail {
+  animation: open var(--normal) var(--ease);
+}
+@supports (interpolate-size: allow-keywords) {
+  .faq details {
+    interpolate-size: allow-keywords;
+  }
+  .faq details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--normal) var(--ease),
+      content-visibility var(--normal) allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0.3;
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 960px) {
+  .nodes label {
+    font-size: 14px;
+    gap: 8px;
+    padding: 0 8px;
+  }
+  .nodes {
+    gap: 44px 8%;
+  }
+}
+@media (max-width: 760px) {
+  .print {
+    max-width: 220px;
+    margin-top: 14px;
+  }
+  .map {
+    padding-bottom: 222px;
+  }
+  .nodes,
+  .nodes svg {
+    width: 100%;
+  }
+  .nodes {
+    gap: 36px 8%;
+    padding: 16px 0;
+  }
+  .nodes svg {
+    height: calc(100% - 222px);
+  }
+  .nodes label {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+    min-height: 72px;
+  }
+  .detail {
+    inset: auto 0 0;
+    min-height: 204px;
+    align-content: start;
+  }
+  .detail h3 {
+    margin: 10px 0;
+  }
+  .checks li {
+    padding-left: 38px;
+  }
+  .faq {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 389px) {
+  .map {
+    padding-bottom: 265px;
+  }
+  .nodes svg {
+    height: calc(100% - 265px);
+  }
+  .detail {
+    min-height: 240px;
+  }
+}

@@ -1,0 +1,33 @@
+# Research workspace
+
+Open [Workspace](http://127.0.0.1:3000/workspace). No database, provider key or model installation is required for the catalog interpreter. The UI opens with local-only mode enabled. Questions are submitted to the DIMIN server. Local only excludes remote AI. The server may resolve selected public release IDs against the database.
+
+## Using the desk
+
+- Choose **Model library** and select up to two revisions. The picker searches indexed revisions when available and shows publisher snapshots when the index is empty or unconfigured. The shareable `models` parameter contains public source, model and revision identifiers only. Library handoff preselects the releases and fills a draft.
+- Try “Search Qwen”, “Compare Qwen and SmolLM2”, “Explain verification”, “List files”, “Show metadata” or “Explain the license”. Free-text catalog discovery searches the pinned public observations locally. Use the picker to search the full index. The inspector and tools read the exact selected revisions. File summaries show the first eight artifacts with links to the full library record.
+- Press Ctrl or Command plus K for commands, Ctrl or Command plus / for the composer, Enter to send, Shift plus Enter for a newline and Escape to stop. Use the evidence tabs for files. On phones, switch between Conversation and Evidence. On tablets, open the inspector drawer.
+- New session keeps a completed exchange in temporary recent sessions. Clear session discards the open conversation and removes its selection. Settings can clear and disable recent sessions. Up to eight sessions of twenty exchanges each live in the current workspace in memory. Leaving the route or reloading clears the transcript. No chat table, cookie, local storage or persistent conversation ID is used.
+- Draft text can remain in the existing in-memory handoff store until sent, cleared or reloaded. Each sent question is independent. Earlier messages are excluded from provider prompts. Retry of a local exchange never promotes that question to Claude. Avoid sensitive material in prompts.
+
+## Owner configuration
+
+Set values only in server-side environment settings. Restart the app after changes. Keep `AI_MODE=catalog` to restrict the server to rules. The values `ollama` and `claude` permit the corresponding configured provider alongside the interpreter. Leaving the setting blank lets each fully configured provider be selected. In local development, explicitly setting `AI_MODE=ollama` opens the workspace with the configured local engine selected. If the status check fails, the composer identifies the catalog fallback. A manual engine choice takes precedence during the current visit. Use **Ask Ollama** on a catalog reply to ask the local model the same question with its original release selection. No message is submitted on page load. Claude always requires a separate choice and consent.
+
+### Ollama
+
+Use local development with `OLLAMA_BASE_URL=http://127.0.0.1:11434` and set `OLLAMA_MODEL` to the exact local model shown by `ollama list`. The adapter checks installed models before sending a question. Only loopback origins are accepted. Cloud entries, redirects, deployed Vercel environments and production builds are excluded. Use a model and local server supporting structured streaming responses. No automatic model pulls, exposed inference port or browser calls to Ollama are required.
+
+### Anthropic Claude
+
+Set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` for the official server SDK. The existing paid-provider configuration also requires a positive `AI_DAILY_BUDGET_CENTS` and an independent `RATE_LIMIT_SECRET` of at least 32 characters. Use `claude-haiku-4-5-20251001` or `claude-sonnet-4-6` and review the provider’s current pricing before enabling the fixed allowance. Paid inference requires Vercel production, a fixed HTTPS APP_ORIGIN, a trusted network identity and shared Neon counters. See [Security](SECURITY.md). Turn off **Local only** and select **Anthropic Claude** to authorize provider use. Configuration is indicated without a paid probe. Availability of the model and API access is confirmed only by a successful generation.
+
+Each admitted Claude request reserves a fixed allocation of 20 cents, up to 100 requests per UTC day. A smaller total disables Claude. This is a request allowance, not invoice metering. Actual prices depend on the configured model and token usage. Set provider-side billing limits as well. Production requires the atomic daily reservation in [migration 0003](../db/migrations/0003_bounded_usage.sql) and a working restricted database connection. See [Neon setup](NEON.md). A failed budget check returns a labeled catalog answer without calling Claude. Development uses process-local counters for free modes and cannot invoke paid inference. The launch settings never run migrations.
+
+## Request and trust boundaries
+
+`GET /api/chat` reports enabled providers and their request allowances, with no credentials or endpoint details. `POST /api/chat` accepts JSON with `question`, `engine`, `selections`, `localOnly` and `allowClaude`. The default engine is catalog and remote consent defaults to false. The request limit is 32 KiB and 2,000 question characters. Use `Accept: application/x-ndjson` for provider text deltas and a final validated response. Direct catalog answers, immediate fallbacks and errors are JSON. A fallback replaces any incomplete stream and identifies the failed provider.
+
+Server rules select the read-only tools. Model output cannot invoke tools, change settings, write to storage or choose URLs. Zod validates tool inputs, results and approved panel descriptions. Citation IDs resolve to the public records used for that response. Provider prose is untrusted and displayed as plain text. Check it against the attached evidence. No generated HTML, JavaScript, SQL or links are executed. Local file verification is a separate workflow.
+
+The default per-process UTC-day allowances are 1,000 catalog calls and 100 local Ollama calls. Concurrency is limited to 12 catalog, one Ollama and three Claude requests per process. A restart resets in-memory counters. Production Claude also enforces a deployment-wide daily quota through PostgreSQL. Busy or exhausted requests use HTTP 429 with retry guidance. Ollama receives a static worked example of the answer format, never earlier user messages. An exact echo of the question triggers an explicit fallback. Provider prompts have a 7,500-byte context cap, generation is limited to 640 tokens and display text to 8,192 characters. The server deadline is 45 seconds. Stop cancels the request and aborts upstream work. Already processed provider tokens may still be billed.

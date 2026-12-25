@@ -1,0 +1,71 @@
+.workspace {
+  border-top: var(--border);
+}
+.workspace a {
+  margin-top: 24px;
+}
+.composer {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 3vw, 46px);
+  display: grid;
+  gap: 20px;
+}
+.composer label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 540;
+}
+.composer textarea {
+  font-size: 18px;
+  resize: vertical;
+  width: 100%;
+  padding: 16px 0;
+  border-block: var(--border);
+  min-height: 110px;
+}
+.composer textarea::placeholder {
+  color: var(--secondary);
+}
+.examples {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.examples button {
+  font-size: 14px;
+  text-align: left;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+.examples button:hover,
+.examples button:active {
+  background: var(--sage);
+}
+.composer small {
+  color: var(--secondary);
+  font: var(--fine);
+}
+.composer > button {
+  justify-self: start;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+@media (max-width: 380px) {
+  .composer > button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}
+@media (scripting: none) {
+  .composer {
+    display: none;
+  }
+}

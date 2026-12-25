@@ -1,0 +1,28 @@
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 26px;
+  font-weight: 680;
+  letter-spacing: -0.05em;
+  color: var(--leaf);
+  min-height: var(--target);
+  text-transform: uppercase;
+}
+.frame {
+  width: 38px;
+  aspect-ratio: 1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+}
+.frame[data-small="true"] {
+  width: 26px;
+}
+.frame img {
+  width: 100%;
+  height: auto;
+  transform: scale(2.23);
+  pointer-events: none;
+}

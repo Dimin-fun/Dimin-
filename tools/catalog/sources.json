@@ -1,0 +1,6 @@
+[
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "google/flan-t5-small",
+  "sentence-transformers/all-MiniLM-L6-v2"
+]

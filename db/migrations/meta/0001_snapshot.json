@@ -1,0 +1,958 @@
+{
+  "id": "c454161f-863f-4067-95b6-8a4667e11125",
+  "prevId": "a4eacc10-8781-46c4-ae1e-a54ea4886249",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "dimin.anchors": {
+      "name": "anchors",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "manifest_id": {
+          "name": "manifest_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chain_id": {
+          "name": "chain_id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contract_address": {
+          "name": "contract_address",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expected_publisher": {
+          "name": "expected_publisher",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "tx_hash": {
+          "name": "tx_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "log_index": {
+          "name": "log_index",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "block_number": {
+          "name": "block_number",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observed_at": {
+          "name": "observed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "anchors_manifest_idx": {
+          "name": "anchors_manifest_idx",
+          "columns": [
+            {
+              "expression": "manifest_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "state",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "anchors_manifest_id_manifests_id_fk": {
+          "name": "anchors_manifest_id_manifests_id_fk",
+          "tableFrom": "anchors",
+          "tableTo": "manifests",
+          "schemaTo": "dimin",
+          "columnsFrom": ["manifest_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "anchor_log": {
+          "name": "anchor_log",
+          "nullsNotDistinct": false,
+          "columns": ["chain_id", "tx_hash", "log_index"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "anchor_position": {
+          "name": "anchor_position",
+          "value": "\"dimin\".\"anchors\".\"chain_id\">0 and \"dimin\".\"anchors\".\"block_number\">=0 and \"dimin\".\"anchors\".\"log_index\">=0"
+        },
+        "anchor_fields": {
+          "name": "anchor_fields",
+          "value": "\"dimin\".\"anchors\".\"tx_hash\" ~ '^0x[0-9a-f]{64}$' and \"dimin\".\"anchors\".\"contract_address\" ~ '^0x[0-9a-f]{40}$' and \"dimin\".\"anchors\".\"expected_publisher\" ~ '^0x[0-9a-f]{40}$'"
+        },
+        "anchor_state": {
+          "name": "anchor_state",
+          "value": "\"dimin\".\"anchors\".\"state\" in ('pending','confirmed','orphaned')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.artifacts": {
+      "name": "artifacts",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "relative_path": {
+          "name": "relative_path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "digest_source": {
+          "name": "digest_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "artifacts_revision_id_revisions_id_fk": {
+          "name": "artifacts_revision_id_revisions_id_fk",
+          "tableFrom": "artifacts",
+          "tableTo": "revisions",
+          "schemaTo": "dimin",
+          "columnsFrom": ["revision_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "artifact_path": {
+          "name": "artifact_path",
+          "nullsNotDistinct": false,
+          "columns": ["revision_id", "relative_path"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "artifact_size": {
+          "name": "artifact_size",
+          "value": "\"dimin\".\"artifacts\".\"bytes\" >= 0"
+        },
+        "artifact_digest": {
+          "name": "artifact_digest",
+          "value": "\"dimin\".\"artifacts\".\"sha256\" ~ '^[0-9a-f]{64}$'"
+        },
+        "artifact_source": {
+          "name": "artifact_source",
+          "value": "\"dimin\".\"artifacts\".\"digest_source\" in ('publisher','computed','independent')"
+        },
+        "artifact_relative": {
+          "name": "artifact_relative",
+          "value": "length(\"dimin\".\"artifacts\".\"relative_path\") between 1 and 1024 and \"dimin\".\"artifacts\".\"relative_path\" !~ '(^|/)([.]{1,2}|)(/|$)|[:[:cntrl:]]' and strpos(\"dimin\".\"artifacts\".\"relative_path\",chr(92))=0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.checks": {
+      "name": "checks",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "artifact_id": {
+          "name": "artifact_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "method": {
+          "name": "method",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "evidence_ref": {
+          "name": "evidence_ref",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "checked_at": {
+          "name": "checked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "checks_history_idx": {
+          "name": "checks_history_idx",
+          "columns": [
+            {
+              "expression": "artifact_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "checked_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "checks_artifact_id_artifacts_id_fk": {
+          "name": "checks_artifact_id_artifacts_id_fk",
+          "tableFrom": "checks",
+          "tableTo": "artifacts",
+          "schemaTo": "dimin",
+          "columnsFrom": ["artifact_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "check_event": {
+          "name": "check_event",
+          "nullsNotDistinct": false,
+          "columns": ["artifact_id", "method", "evidence_ref", "checked_at"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "check_method": {
+          "name": "check_method",
+          "value": "\"dimin\".\"checks\".\"method\" in ('sha256','manifest','registry')"
+        },
+        "check_status": {
+          "name": "check_status",
+          "value": "\"dimin\".\"checks\".\"status\" in ('match','mismatch','inconclusive')"
+        },
+        "check_reference": {
+          "name": "check_reference",
+          "value": "\"dimin\".\"checks\".\"evidence_ref\" ~ '^https://[A-Za-z0-9.-]+(/[^[:space:]?#]*)?$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.import_runs": {
+      "name": "import_runs",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "input_digest": {
+          "name": "input_digest",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "imported_at": {
+          "name": "imported_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "imports_by_time": {
+          "name": "imports_by_time",
+          "columns": [
+            {
+              "expression": "imported_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "imports_by_revision": {
+          "name": "imports_by_revision",
+          "columns": [
+            {
+              "expression": "revision_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "import_runs_revision_id_revisions_id_fk": {
+          "name": "import_runs_revision_id_revisions_id_fk",
+          "tableFrom": "import_runs",
+          "tableTo": "revisions",
+          "schemaTo": "dimin",
+          "columnsFrom": ["revision_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "import_runs_input_digest_unique": {
+          "name": "import_runs_input_digest_unique",
+          "nullsNotDistinct": false,
+          "columns": ["input_digest"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "import_digest": {
+          "name": "import_digest",
+          "value": "\"dimin\".\"import_runs\".\"input_digest\" ~ '^[0-9a-f]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.manifests": {
+      "name": "manifests",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "format_version": {
+          "name": "format_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "digest": {
+          "name": "digest",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "manifest_digest_idx": {
+          "name": "manifest_digest_idx",
+          "columns": [
+            {
+              "expression": "digest",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "manifests_revision_id_revisions_id_fk": {
+          "name": "manifests_revision_id_revisions_id_fk",
+          "tableFrom": "manifests",
+          "tableTo": "revisions",
+          "schemaTo": "dimin",
+          "columnsFrom": ["revision_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "manifest_version": {
+          "name": "manifest_version",
+          "nullsNotDistinct": false,
+          "columns": ["revision_id", "format_version"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "manifest_digest": {
+          "name": "manifest_digest",
+          "value": "\"dimin\".\"manifests\".\"digest\" ~ '^[0-9a-f]{64}$'"
+        },
+        "manifest_format": {
+          "name": "manifest_format",
+          "value": "\"dimin\".\"manifests\".\"format_version\">0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.models": {
+      "name": "models",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "publisher_id": {
+          "name": "publisher_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "family": {
+          "name": "family",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "architecture": {
+          "name": "architecture",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "license": {
+          "name": "license",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "models_publisher_idx": {
+          "name": "models_publisher_idx",
+          "columns": [
+            {
+              "expression": "publisher_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "models_family_idx": {
+          "name": "models_family_idx",
+          "columns": [
+            {
+              "expression": "family",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "models_publisher_id_publishers_id_fk": {
+          "name": "models_publisher_id_publishers_id_fk",
+          "tableFrom": "models",
+          "tableTo": "publishers",
+          "schemaTo": "dimin",
+          "columnsFrom": ["publisher_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "models_slug_unique": {
+          "name": "models_slug_unique",
+          "nullsNotDistinct": false,
+          "columns": ["slug"]
+        },
+        "models_source_url_unique": {
+          "name": "models_source_url_unique",
+          "nullsNotDistinct": false,
+          "columns": ["source_url"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "model_name": {
+          "name": "model_name",
+          "value": "length(btrim(\"dimin\".\"models\".\"name\")) between 1 and 256"
+        },
+        "model_slug": {
+          "name": "model_slug",
+          "value": "\"dimin\".\"models\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and length(\"dimin\".\"models\".\"slug\") <= 160"
+        },
+        "model_url": {
+          "name": "model_url",
+          "value": "\"dimin\".\"models\".\"source_url\" ~ '^https://[A-Za-z0-9.-]+(/[^[:space:]?#]*)?$'"
+        },
+        "models_times": {
+          "name": "models_times",
+          "value": "\"dimin\".\"models\".\"updated_at\" >= \"dimin\".\"models\".\"created_at\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.publishers": {
+      "name": "publishers",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "publishers_source_url_unique": {
+          "name": "publishers_source_url_unique",
+          "nullsNotDistinct": false,
+          "columns": ["source_url"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "publisher_name": {
+          "name": "publisher_name",
+          "value": "length(btrim(\"dimin\".\"publishers\".\"name\")) between 1 and 256"
+        },
+        "publisher_url": {
+          "name": "publisher_url",
+          "value": "\"dimin\".\"publishers\".\"source_url\" ~ '^https://[A-Za-z0-9.-]+(/[^[:space:]?#]*)?$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.rate_windows": {
+      "name": "rate_windows",
+      "schema": "dimin",
+      "columns": {
+        "subject_hash": {
+          "name": "subject_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "window_start": {
+          "name": "window_start",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expires_at": {
+          "name": "expires_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hits": {
+          "name": "hits",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        }
+      },
+      "indexes": {
+        "rate_expiry_idx": {
+          "name": "rate_expiry_idx",
+          "columns": [
+            {
+              "expression": "expires_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "rate_windows_subject_hash_scope_window_start_pk": {
+          "name": "rate_windows_subject_hash_scope_window_start_pk",
+          "columns": ["subject_hash", "scope", "window_start"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "rate_hash": {
+          "name": "rate_hash",
+          "value": "\"dimin\".\"rate_windows\".\"subject_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "rate_scope": {
+          "name": "rate_scope",
+          "value": "\"dimin\".\"rate_windows\".\"scope\" ~ '^[a-z_]{1,32}$'"
+        },
+        "rate_window": {
+          "name": "rate_window",
+          "value": "\"dimin\".\"rate_windows\".\"hits\">0 and \"dimin\".\"rate_windows\".\"expires_at\">\"dimin\".\"rate_windows\".\"window_start\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "dimin.revisions": {
+      "name": "revisions",
+      "schema": "dimin",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "model_id": {
+          "name": "model_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "upstream_revision": {
+          "name": "upstream_revision",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "evidence_url": {
+          "name": "evidence_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "published_at": {
+          "name": "published_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observed_at": {
+          "name": "observed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_url": {
+          "name": "source_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "parameter_count": {
+          "name": "parameter_count",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "indexed_at": {
+          "name": "indexed_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "revisions_page_idx": {
+          "name": "revisions_page_idx",
+          "columns": [
+            {
+              "expression": "model_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "indexed_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "revisions_parent_idx": {
+          "name": "revisions_parent_idx",
+          "columns": [
+            {
+              "expression": "parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "revisions_model_id_models_id_fk": {
+          "name": "revisions_model_id_models_id_fk",
+          "tableFrom": "revisions",
+          "tableTo": "models",
+          "schemaTo": "dimin",
+          "columnsFrom": ["model_id"],
+          "columnsTo": ["id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        },
+        "parent_same_model": {
+          "name": "parent_same_model",
+          "tableFrom": "revisions",
+          "tableTo": "revisions",
+          "schemaTo": "dimin",
+          "columnsFrom": ["model_id", "parent_id"],
+          "columnsTo": ["model_id", "id"],
+          "onDelete": "no action",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "revision_identity": {
+          "name": "revision_identity",
+          "nullsNotDistinct": false,
+          "columns": ["model_id", "upstream_revision"]
+        },
+        "revision_model_id": {
+          "name": "revision_model_id",
+          "nullsNotDistinct": false,
+          "columns": ["model_id", "id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "revision_identifier": {
+          "name": "revision_identifier",
+          "value": "length(btrim(\"dimin\".\"revisions\".\"upstream_revision\")) between 1 and 256"
+        },
+        "revision_source": {
+          "name": "revision_source",
+          "value": "\"dimin\".\"revisions\".\"source_url\" ~ '^https://[A-Za-z0-9.-]+(/[^[:space:]?#]*)?$'"
+        },
+        "revision_observation": {
+          "name": "revision_observation",
+          "value": "(\"dimin\".\"revisions\".\"source_url\" is null) = (\"dimin\".\"revisions\".\"observed_at\" is null)"
+        },
+        "revision_parameters": {
+          "name": "revision_parameters",
+          "value": "\"dimin\".\"revisions\".\"parameter_count\" >= 0"
+        },
+        "revision_evidence": {
+          "name": "revision_evidence",
+          "value": "\"dimin\".\"revisions\".\"parent_id\" is null or (\"dimin\".\"revisions\".\"parent_id\" <> \"dimin\".\"revisions\".\"id\" and \"dimin\".\"revisions\".\"evidence_url\" is not null)"
+        },
+        "evidence_url": {
+          "name": "evidence_url",
+          "value": "\"dimin\".\"revisions\".\"evidence_url\" ~ '^https://[A-Za-z0-9.-]+(/[^[:space:]?#]*)?$'"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

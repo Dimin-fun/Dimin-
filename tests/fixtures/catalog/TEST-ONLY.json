@@ -1,0 +1,21 @@
+{
+  "input": {
+    "model": "TEST-ONLY/demo",
+    "format": "dimin.manifest.v1",
+    "revision": "0101010101010101010101010101010101010101",
+    "files": [
+      {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "path": "z/empty.txt",
+        "bytes": "0"
+      },
+      {
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "path": "A.txt",
+        "bytes": "3"
+      }
+    ]
+  },
+  "canonical": "{\"files\":[{\"bytes\":\"3\",\"path\":\"A.txt\",\"sha256\":\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\"},{\"bytes\":\"0\",\"path\":\"z/empty.txt\",\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}],\"format\":\"dimin.manifest.v1\",\"model\":\"TEST-ONLY/demo\",\"revision\":\"0101010101010101010101010101010101010101\"}",
+  "digest": "a47050ebaf4f7b4e136e82aff8ef0beef213f89cee86ff68c7956c643a070f69"
+}

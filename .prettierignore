@@ -1,0 +1,11 @@
+brief/
+assets/
+contracts/out/
+contracts/cache/
+pnpm-lock.yaml
+next-env.d.ts
+.next/
+test-results/
+playwright-report/
+coverage/
+AGENTS.md
