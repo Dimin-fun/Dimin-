@@ -1,35 +1,13 @@
-// Vercel injects public mirrors for Next. DIMIN consumes only server variables.
-const mirrors = new Set(
-  [
-    "ENV",
-    "TARGET_ENV",
-    "URL",
-    "BRANCH_URL",
-    "PROJECT_PRODUCTION_URL",
-    "HASH_SALT",
-    "GIT_PROVIDER",
-    "GIT_REPO_SLUG",
-    "GIT_REPO_OWNER",
-    "GIT_REPO_ID",
-    "GIT_COMMIT_REF",
-    "GIT_COMMIT_SHA",
-    "GIT_COMMIT_MESSAGE",
-    "GIT_COMMIT_AUTHOR_LOGIN",
-    "GIT_COMMIT_AUTHOR_NAME",
-    "GIT_PULL_REQUEST_ID",
-  ].map((suffix) => "NEXT_PUBLIC_VERCEL_" + suffix),
-);
 /** @param {Record<string,string|undefined>} env */
 export function checkBuildEnvironment(env) {
   for (const key of Object.keys(env)) {
     if (!key.startsWith("NEXT_PUBLIC_") || !env[key]) continue;
-    if (
-      env.VERCEL !== "1" ||
-      !mirrors.has(key) ||
-      env[key] !== env[key.slice("NEXT_PUBLIC_".length)]
-    )
+    // Vercel copies its system variables to NEXT_PUBLIC_VERCEL_*. DIMIN uses only server
+    // variables, so it accepts and removes exact copies and rejects every other public key.
+    const mirror = key.startsWith("NEXT_PUBLIC_VERCEL_");
+    if (env.VERCEL !== "1" || !mirror || env[key] !== env[key.slice("NEXT_PUBLIC_".length)])
       throw new Error(
-        "Public application environment variables are not allowed in DIMIN builds.",
+        `Public application environment variables are not allowed in DIMIN builds: ${key}. Remove it from the Vercel project settings.`,
       );
     delete env[key];
   }

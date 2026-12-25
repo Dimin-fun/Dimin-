@@ -97,9 +97,20 @@ it("strips verified platform mirrors and refuses public application keys or priv
   const valid = { ...prod, NEXT_PUBLIC_VERCEL_ENV: "production" };
   checkBuildEnvironment(valid);
   expect(valid.NEXT_PUBLIC_VERCEL_ENV).toBeUndefined();
+  const newer = {
+    ...prod,
+    VERCEL_DEPLOYMENT_ID: "dpl_1",
+    NEXT_PUBLIC_VERCEL_DEPLOYMENT_ID: "dpl_1",
+  };
+  checkBuildEnvironment(newer);
+  expect(newer.NEXT_PUBLIC_VERCEL_DEPLOYMENT_ID).toBeUndefined();
+  expect(() => checkBuildEnvironment({ ...prod, NEXT_PUBLIC_API_KEY: "x" })).toThrow(
+    "NEXT_PUBLIC_API_KEY",
+  );
   for (const bad of [
     { ...prod, NEXT_PUBLIC_VERCEL_ENV: "other" },
     { ...prod, NEXT_PUBLIC_DATABASE_URL: "unsafe" },
+    { ...prod, NEXT_PUBLIC_VERCEL_SECRET: "unsafe" },
     { ...preview, DATABASE_URL: "crossed" },
     { ...prod, DATABASE_URL_UNPOOLED: "privileged" },
     { ...prod, APP_ORIGIN: "" },
